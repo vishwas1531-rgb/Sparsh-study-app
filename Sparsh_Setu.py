@@ -407,7 +407,6 @@ elif "🎯 Math Quiz" in st.session_state.page:
 
 
 # ---------------- SCIENCE FLASHCARDS ----------------
-# ---------------- SCIENCE FLASHCARDS ----------------
 elif "🌱 Science" in st.session_state.page:
     st.title("🌱 Science Flashcards")
 
@@ -428,12 +427,17 @@ elif "🌱 Science" in st.session_state.page:
         )
 
         st.write("")
+
+        # Toggle Answer Button
+        btn_label = "🙈 Hide Fact" if st.session_state.show_flashcard_answer else "🔍 Reveal Fact"
+        if st.button(btn_label, use_container_width=True):
+            st.session_state.show_flashcard_answer = not st.session_state.show_flashcard_answer
+            st.rerun()
+
+        # Display Fact
         if st.session_state.show_flashcard_answer:
-            st.info(f"💡 Fact:")
-        else:
-            if st.button("🔍 Reveal Fact", use_container_width=True):
-                st.session_state.show_flashcard_answer = True
-                st.rerun()
+            fact_text = card["fact"]
+            st.info(f"💡 **Fact:** {fact_text}")
 
     st.divider()
     col1, col2 = st.columns(2)
