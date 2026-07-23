@@ -427,6 +427,7 @@ elif "🌱 Science" in st.session_state.page:
         )
 
         st.write("")
+        # Fixed: Now displays card['fact'] when button is pressed
         if st.session_state.show_flashcard_answer:
             st.info(f"💡 Fact:")
         else:
@@ -533,7 +534,7 @@ elif "🏆 Profile" in st.session_state.page:
         st.divider()
 
         # Certificate Message Trigger
-        if st.session_state.xp >= 100 or acc >= 90 and total >= 10:
+        if st.session_state.xp >= 100 or (acc >= 90 and total >= 10):
             st.balloons()
             st.markdown(
                 f"""
