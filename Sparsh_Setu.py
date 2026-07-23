@@ -407,6 +407,7 @@ elif "🎯 Math Quiz" in st.session_state.page:
 
 
 # ---------------- SCIENCE FLASHCARDS ----------------
+# ---------------- SCIENCE FLASHCARDS ----------------
 elif "🌱 Science" in st.session_state.page:
     st.title("🌱 Science Flashcards")
 
@@ -427,7 +428,6 @@ elif "🌱 Science" in st.session_state.page:
         )
 
         st.write("")
-        # Fixed: Now displays card['fact'] when button is pressed
         if st.session_state.show_flashcard_answer:
             st.info(f"💡 Fact:")
         else:
